@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paradiz - Serveur Discord</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+      perspective: 1000px;
+      background: linear-gradient(135deg, #ff00cc, #3333ff, #00ffcc);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header { padding: 30px 20px; position: relative; z-index: 2; }
+
+    header img {
+      width: 60%; max-width: 700px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+      transform: rotateY(0deg);
+      transition: transform 1s;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 20px 0;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+      animation: textGlow 2s infinite alternate;
+    }
+
+    @keyframes textGlow {
+      from { text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff; }
+      to { text-shadow: 0 0 20px #ffff00, 0 0 40px #00ffcc; }
+    }
+
+    p { font-size: 1.2rem; margin-bottom: 30px; }
+
+    .btn-join {
+      display: inline-block;
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(45deg, #ff00ff, #00ffff, #ffcc00);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(255,255,255,0.8);
+      animation: bounce 2s infinite, pulse 3s infinite alternate;
+      transition: transform 0.3s;
+      position: relative; z-index: 2;
+    }
+
+    .btn-join:hover { transform: scale(1.15) rotate(5deg); }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-20px);}
+      60% {transform: translateY(-10px);}
+    }
+
+    @keyframes pulse {
+      0% {box-shadow: 0 0 15px #ff00ff;}
+      50% {box-shadow: 0 0 25px #00ffff;}
+      100% {box-shadow: 0 0 35px #ffff00;}
+    }
+
+    section { padding: 50px 20px; position: relative; z-index: 2; }
+
+    .owners {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .owner-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px; height: 200px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+      transform-style: preserve-3d;
+    }
+
+    .owner-card h3 { margin-bottom: 10px; color: #ffccff; }
+    .owner-card p { font-size: 1rem; }
+
+    footer {
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      position: relative; z-index: 2;
+    }
+
+    /* Canvas des particules */
+    #particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <img src="https://cdn.discordapp.com/attachments/1411731076862443624/1412074794794614885/IMG_2320.png?ex=68b6f8a2&is=68b5a722&hm=3977348e248ad286f0da2ab3d916555bb9083522b73024d0c50fa9f97b0cf5e9&" alt="Bannière Paradiz">
+    <h1>Bienvenue sur Paradiz</h1>
+    <p>Un serveur communautaire chill, fun et accueillant. Support 24/7 et recrutement staff ouvert !</p>
+    <a href="https://discord.gg/paradiz" target="_blank" class="btn-join">👉 Rejoindre Paradiz</a>
+  </header>
+
+  <!-- OWNERS -->
+  <section>
+    <h2>Nos Owners</h2>
+    <div class="owners">
+      <div class="owner-card">
+        <h3>Fluffy</h3>
+        <p>Owner actif<br>“Se douche mais pas trop”</p>
+      </div>
+      <div class="owner-card">
+        <h3>Muzan</h3>
+        <p>Très actif<br>Gère tout son staff<br>“Ne se douche pas non plus”</p>
+      </div>
+      <div class="owner-card">
+        <h3>Kyllowates</h3>
+        <p>Gestion globale<br>Mentalité basique</p>
+      </div>
+      <div class="owner-card">
+        <h3>MR Hakai</h3>
+        <p>Owner</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF -->
+  <section>
+    <h2>Recrutement Staff</h2>
+    <p>Paradiz recrute ! Si tu veux rejoindre l’aventure et faire partie de l’équipe, contacte-nous directement sur le serveur.</p>
+  </section>
+
+  <!-- SUPPORT -->
+  <section>
+    <h2>Support 24/7</h2>
+    <p>Un système de ticket est disponible en permanence pour répondre à toutes tes questions.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Paradiz - Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    // Effet 3D des cartes
+    document.querySelectorAll(".owner-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * 10;
+        const rotateY = ((x - centerX) / centerX) * 10;
+        card.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    });
+
+    // PARTICULES
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    const colors = ['#ff00ff','#00ffff','#ffff00','#ff0000','#00ff00','#ffffff'];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = (Math.random() - 0.5) * 1.5;
+        this.speedY = (Math.random() - 0.5) * 1.5;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if(this.x > canvas.width) this.x = 0;
+        if(this.x < 0) this.x = canvas.width;
+        if(this.y > canvas.height) this.y = 0;
+        if(this.y < 0) this.y = canvas.height;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles(count) {
+      for(let i=0;i<count;i++) particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    initParticles(100); // nombre de particules
+    animate();
+  </script>
+
+</body>
+</html>
